@@ -166,6 +166,7 @@ class App {
     this.practicePlayedNote = document.getElementById('practice-played-note');
     this.practiceFeedbackText = document.getElementById('practice-feedback-text');
     this.practiceStreakBadge = document.getElementById('practice-streak-badge');
+    this.practiceOverallDisplay = document.getElementById('practice-overall-display');
     this.practiceAccuracyDisplay = document.getElementById('practice-accuracy-display');
     this.practiceRhythmDisplay = document.getElementById('practice-rhythm-display');
     this.practiceTimingBadge = document.getElementById('practice-timing-badge');
@@ -2126,28 +2127,24 @@ class App {
       this.practiceTargetNote.innerText = '🎉 Done';
     }
 
-    // Streak & Pitch Accuracy
+    // Streak & Scores (Overall = average of Pitch & Rhythm)
     this.practiceStreakBadge.innerText = `🔥 ${state.stats.streak} Streak`;
-    this.practiceAccuracyDisplay.innerText = `${state.stats.accuracy}%`;
-    if (state.stats.accuracy >= 90) {
-      this.practiceAccuracyDisplay.className = 'text-lg font-black text-emerald-400';
-    } else if (state.stats.accuracy >= 70) {
-      this.practiceAccuracyDisplay.className = 'text-lg font-black text-amber-400';
-    } else {
-      this.practiceAccuracyDisplay.className = 'text-lg font-black text-rose-400';
+    const pitchAcc = state.stats.accuracy ?? 100;
+    const rhythmAcc = state.stats.rhythmAccuracy ?? 100;
+    const overallScore = Math.round((pitchAcc + rhythmAcc) / 2);
+
+    if (this.practiceOverallDisplay) {
+      this.practiceOverallDisplay.innerText = `${overallScore}%`;
+      this.practiceOverallDisplay.className = `text-base sm:text-lg font-black ${this.getScoreColorClass(overallScore)}`;
     }
+
+    this.practiceAccuracyDisplay.innerText = `${pitchAcc}%`;
+    this.practiceAccuracyDisplay.className = `text-base sm:text-lg font-black ${this.getScoreColorClass(pitchAcc)}`;
 
     // Rhythm Timing Accuracy
     if (this.practiceRhythmDisplay) {
-      const rhythmAcc = state.stats.rhythmAccuracy ?? 100;
       this.practiceRhythmDisplay.innerText = `${rhythmAcc}%`;
-      if (rhythmAcc >= 90) {
-        this.practiceRhythmDisplay.className = 'text-lg font-black text-emerald-400';
-      } else if (rhythmAcc >= 70) {
-        this.practiceRhythmDisplay.className = 'text-lg font-black text-amber-400';
-      } else {
-        this.practiceRhythmDisplay.className = 'text-lg font-black text-rose-400';
-      }
+      this.practiceRhythmDisplay.className = `text-base sm:text-lg font-black ${this.getScoreColorClass(rhythmAcc)}`;
     }
 
     // Master Metronome UI sync (single header metronome for all modes)
@@ -2905,12 +2902,22 @@ class App {
   }
 
   /**
+   * Return Tailwind text color class for a percentage score.
+   */
+  getScoreColorClass(score) {
+    if (score >= 90) return 'text-emerald-400';
+    if (score >= 70) return 'text-amber-400';
+    return 'text-rose-400';
+  }
+
+  /**
    * Display Performance Scorecard Modal
    */
   showScorecard(summary) {
     const starsContainer = document.getElementById('score-stars-container');
     const titleEl = document.getElementById('score-title');
     const melodyNameEl = document.getElementById('score-melody-name');
+    const overallEl = document.getElementById('score-overall');
     const accuracyEl = document.getElementById('score-accuracy');
     const rhythmEl = document.getElementById('score-rhythm');
     const correctNotesEl = document.getElementById('score-correct-notes');
@@ -2934,6 +2941,11 @@ class App {
     titleEl.innerText = summary.stars === 3 ? 'Masterful Performance!' : summary.stars === 2 ? 'Great Rhythm & Flow!' : 'Keep Practicing!';
     melodyNameEl.innerText = `${summary.melody.title} • ${summary.melody.composer} (${summary.bpm} BPM)`;
     
+    const overallScore = Math.round(((summary.accuracy ?? 100) + (summary.rhythmAccuracy ?? 100)) / 2);
+    if (overallEl) {
+      overallEl.innerText = `${overallScore}%`;
+      overallEl.className = `text-3xl font-black ${this.getScoreColorClass(overallScore)}`;
+    }
     if (accuracyEl) accuracyEl.innerText = `${summary.accuracy}%`;
     if (rhythmEl) rhythmEl.innerText = `${summary.rhythmAccuracy}%`;
     if (correctNotesEl) correctNotesEl.innerText = `${summary.correctNotes} / ${summary.melody.notes.length}`;

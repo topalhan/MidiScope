@@ -371,6 +371,12 @@
 
         <!-- Scores & Action Controls -->
         <div class="flex items-center gap-2 sm:gap-2.5">
+          <!-- Overall Score Pill (Average of Pitch & Rhythm) -->
+          <div class="bg-slate-950/60 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl border border-sky-900/60 text-right">
+            <div class="text-[9px] sm:text-[10px] font-semibold uppercase tracking-wider text-sky-400">Score</div>
+            <div id="practice-overall-display" class="text-base sm:text-lg font-black text-emerald-400">100%</div>
+          </div>
+
           <!-- Pitch Accuracy Score Pill -->
           <div class="bg-slate-950/60 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl border border-slate-800 text-right">
             <div class="text-[9px] sm:text-[10px] font-semibold uppercase tracking-wider text-slate-400">Pitch</div>
@@ -1141,8 +1147,13 @@
       </div>
       
       <!-- Stats Box -->
-      <div class="w-full bg-slate-950/80 border border-slate-800 rounded-xl p-4 grid grid-cols-2 gap-3 text-center">
+      <div class="w-full bg-slate-950/80 border border-slate-800 rounded-xl p-4 grid grid-cols-3 gap-3 text-center">
         <div class="border-r border-slate-800/80 pr-2">
+          <div class="text-[10px] uppercase font-bold text-sky-400">Score</div>
+          <div id="score-overall" class="text-3xl font-black text-emerald-400">100%</div>
+          <div class="text-[11px] text-slate-400 mt-1">Pitch &amp; Rhythm avg</div>
+        </div>
+        <div class="border-r border-slate-800/80 px-2">
           <div class="text-[10px] uppercase font-bold text-slate-400">Pitch Accuracy</div>
           <div id="score-accuracy" class="text-3xl font-black text-emerald-400">100%</div>
           <div class="text-[11px] text-slate-400 mt-1"><span id="score-correct-notes" class="text-slate-200 font-semibold">15 / 15</span> hits • <span id="score-mistakes" class="text-rose-400 font-semibold">0</span> wrong</div>
