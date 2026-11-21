@@ -372,19 +372,19 @@
         <!-- Scores & Action Controls -->
         <div class="flex items-center gap-2 sm:gap-2.5">
           <!-- Overall Score Pill (Average of Pitch & Rhythm) -->
-          <div class="bg-slate-950/60 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl border border-sky-900/60 text-right">
+          <div id="practice-overall-pill" class="bg-slate-950/60 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl border border-sky-900/60 text-right">
             <div class="text-[9px] sm:text-[10px] font-semibold uppercase tracking-wider text-sky-400">Score</div>
             <div id="practice-overall-display" class="text-base sm:text-lg font-black text-emerald-400">100%</div>
           </div>
 
           <!-- Pitch Accuracy Score Pill -->
-          <div class="bg-slate-950/60 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl border border-slate-800 text-right">
+          <div id="practice-pitch-pill" class="bg-slate-950/60 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl border border-slate-800 text-right">
             <div class="text-[9px] sm:text-[10px] font-semibold uppercase tracking-wider text-slate-400">Pitch</div>
             <div id="practice-accuracy-display" class="text-base sm:text-lg font-black text-emerald-400">100%</div>
           </div>
 
           <!-- Rhythm Timing Score Pill -->
-          <div class="bg-slate-950/60 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl border border-slate-800 text-right">
+          <div id="practice-rhythm-pill" class="bg-slate-950/60 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl border border-slate-800 text-right">
             <div class="text-[9px] sm:text-[10px] font-semibold uppercase tracking-wider text-slate-400">Rhythm</div>
             <div id="practice-rhythm-display" class="text-base sm:text-lg font-black text-amber-400">100%</div>
           </div>
@@ -1132,7 +1132,8 @@
 
   <!-- Performance Scorecard Modal -->
   <div id="modal-scorecard" class="modal-backdrop">
-    <div class="modal-card max-w-md text-center p-6 flex flex-col items-center gap-4">
+    <div id="kid-celebration-overlay" class="kid-celebration-overlay hidden" aria-hidden="true"></div>
+    <div class="modal-card max-w-md text-center p-6 flex flex-col items-center gap-4 relative z-10">
       <!-- Star Icons -->
       <div id="score-stars-container" class="flex items-center justify-center gap-2">
         <span class="star-icon">★</span>
@@ -1147,7 +1148,11 @@
       </div>
       
       <!-- Stats Box -->
-      <div class="w-full bg-slate-950/80 border border-slate-800 rounded-xl p-4 grid grid-cols-3 gap-3 text-center">
+      <!-- Kid Mode Celebration Stage (Sticker / Decorations / Piñata) -->
+      <div id="score-kid-celebration" class="hidden w-full flex flex-col items-center justify-center py-2"></div>
+
+      <!-- Stats Box -->
+      <div id="score-stats-box" class="w-full bg-slate-950/80 border border-slate-800 rounded-xl p-4 grid grid-cols-3 gap-3 text-center">
         <div class="border-r border-slate-800/80 pr-2">
           <div class="text-[10px] uppercase font-bold text-sky-400">Score</div>
           <div id="score-overall" class="text-3xl font-black text-emerald-400">100%</div>
@@ -1447,7 +1452,7 @@
 
   <!-- Daily Routine Completion Modal -->
   <div id="modal-routine-complete" class="modal-backdrop">
-    <div class="modal-card max-w-md text-center p-6 flex flex-col items-center gap-4">
+    <div class="modal-card max-w-md text-center p-6 flex flex-col items-center gap-4 relative z-10">
       <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-emerald-500 to-teal-400 flex items-center justify-center text-3xl shadow-xl shadow-emerald-500/30 text-white animate-bounce">
         🏆
       </div>
@@ -1770,6 +1775,16 @@
                 <option value="horizontal">Horizontal (Single Staff)</option>
                 <option value="waterfall">Waterfall (Falling Notes)</option>
               </select>
+            </div>
+            <div class="flex items-center justify-between pt-1">
+              <div>
+                <span class="text-slate-300 font-semibold">🧒 Kid Mode (Stars &amp; Fun Rewards):</span>
+                <p class="text-[10px] text-slate-400">Shows stars instead of percentages with stickers, decorations &amp; piñata rewards.</p>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer">
+                <input type="checkbox" id="toggle-kid-mode" class="sr-only peer">
+                <div class="w-9 h-5 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-amber-500"></div>
+              </label>
             </div>
             <div class="flex items-center justify-between pt-1">
               <span class="text-slate-300">Show Virtual Piano Keyboard:</span>

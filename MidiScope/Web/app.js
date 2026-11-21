@@ -166,9 +166,13 @@ class App {
     this.practicePlayedNote = document.getElementById('practice-played-note');
     this.practiceFeedbackText = document.getElementById('practice-feedback-text');
     this.practiceStreakBadge = document.getElementById('practice-streak-badge');
+    this.practiceOverallPill = document.getElementById('practice-overall-pill');
+    this.practicePitchPill = document.getElementById('practice-pitch-pill');
+    this.practiceRhythmPill = document.getElementById('practice-rhythm-pill');
     this.practiceOverallDisplay = document.getElementById('practice-overall-display');
     this.practiceAccuracyDisplay = document.getElementById('practice-accuracy-display');
     this.practiceRhythmDisplay = document.getElementById('practice-rhythm-display');
+    this.lastKidStickerIndex = -1;
     this.practiceTimingBadge = document.getElementById('practice-timing-badge');
     this.practiceBpmDisplay = document.getElementById('practice-bpm-display');
     this.btnToggleMetronome = document.getElementById('btn-toggle-metronome');
@@ -370,6 +374,7 @@ class App {
     this.staffLayout = localStorage.getItem('midiscope_staff_layout') || 'vertical';
     this.showBassClef = localStorage.getItem('midiscope_bass_clef') || 'auto';
     this.showMidiStream = localStorage.getItem('midiscope_show_events') === 'true';
+    this.kidMode = localStorage.getItem('midiscope_kid_mode') === 'true';
     const urlParams = new URLSearchParams(window.location.search);
     this.theme = urlParams.get('theme') || localStorage.getItem('midiscope_theme') || 'dark';
     if (this.notation) this.notation.setOption('showBassClef', this.showBassClef);
@@ -377,6 +382,7 @@ class App {
     this.setMidiStreamVisible(this.showMidiStream);
     this.setStaffLayout(this.staffLayout);
     this.setTheme(this.theme);
+    this.setKidMode(this.kidMode);
 
     // 3. Setup Audio, MIDI, and Trainer Hooks
     this.setupMidiEvents();
@@ -2133,18 +2139,30 @@ class App {
     const rhythmAcc = state.stats.rhythmAccuracy ?? 100;
     const overallScore = Math.round((pitchAcc + rhythmAcc) / 2);
 
-    if (this.practiceOverallDisplay) {
-      this.practiceOverallDisplay.innerText = `${overallScore}%`;
-      this.practiceOverallDisplay.className = `text-base sm:text-lg font-black ${this.getScoreColorClass(overallScore)}`;
-    }
+    if (this.kidMode) {
+      const kidStars = this.getKidStars(pitchAcc, rhythmAcc);
+      if (this.practiceOverallDisplay) {
+        this.practiceOverallDisplay.innerText = '⭐'.repeat(kidStars);
+        this.practiceOverallDisplay.className = 'text-base sm:text-lg font-black text-amber-400 tracking-wide';
+      }
+      this.practicePitchPill?.classList.add('hidden');
+      this.practiceRhythmPill?.classList.add('hidden');
+    } else {
+      this.practicePitchPill?.classList.remove('hidden');
+      this.practiceRhythmPill?.classList.remove('hidden');
+      if (this.practiceOverallDisplay) {
+        this.practiceOverallDisplay.innerText = `${overallScore}%`;
+        this.practiceOverallDisplay.className = `text-base sm:text-lg font-black ${this.getScoreColorClass(overallScore)}`;
+      }
 
-    this.practiceAccuracyDisplay.innerText = `${pitchAcc}%`;
-    this.practiceAccuracyDisplay.className = `text-base sm:text-lg font-black ${this.getScoreColorClass(pitchAcc)}`;
+      this.practiceAccuracyDisplay.innerText = `${pitchAcc}%`;
+      this.practiceAccuracyDisplay.className = `text-base sm:text-lg font-black ${this.getScoreColorClass(pitchAcc)}`;
 
-    // Rhythm Timing Accuracy
-    if (this.practiceRhythmDisplay) {
-      this.practiceRhythmDisplay.innerText = `${rhythmAcc}%`;
-      this.practiceRhythmDisplay.className = `text-base sm:text-lg font-black ${this.getScoreColorClass(rhythmAcc)}`;
+      // Rhythm Timing Accuracy
+      if (this.practiceRhythmDisplay) {
+        this.practiceRhythmDisplay.innerText = `${rhythmAcc}%`;
+        this.practiceRhythmDisplay.className = `text-base sm:text-lg font-black ${this.getScoreColorClass(rhythmAcc)}`;
+      }
     }
 
     // Master Metronome UI sync (single header metronome for all modes)
@@ -2929,17 +2947,40 @@ class App {
     const badgeMissed = document.getElementById('score-badge-missed');
     const feedbackMsgEl = document.getElementById('score-feedback-message');
 
+    const displayStars = this.kidMode
+      ? this.getKidStars(summary.accuracy, summary.rhythmAccuracy)
+      : summary.stars;
+
     // Build star icons
     starsContainer.innerHTML = '';
     for (let i = 1; i <= 3; i++) {
       const star = document.createElement('span');
-      star.className = `star-icon ${i <= summary.stars ? '' : 'empty'}`;
+      star.className = `star-icon ${i <= displayStars ? '' : 'empty'}`;
       star.innerText = '★';
       starsContainer.appendChild(star);
     }
 
-    titleEl.innerText = summary.stars === 3 ? 'Masterful Performance!' : summary.stars === 2 ? 'Great Rhythm & Flow!' : 'Keep Practicing!';
+    if (this.kidMode) {
+      titleEl.innerText = displayStars === 3 ? 'Piñata Party! 3 Stars!' : displayStars === 2 ? 'Super Star! 2 Stars!' : 'Sticker Earned! 1 Star!';
+    } else {
+      titleEl.innerText = displayStars === 3 ? 'Masterful Performance!' : displayStars === 2 ? 'Great Rhythm & Flow!' : 'Keep Practicing!';
+    }
     melodyNameEl.innerText = `${summary.melody.title} • ${summary.melody.composer} (${summary.bpm} BPM)`;
+
+    const statsBoxEl = document.getElementById('score-stats-box');
+    const rhythmBreakdownEl = document.getElementById('score-rhythm-breakdown');
+    const assessmentLabelEl = document.getElementById('score-assessment-label');
+    if (this.kidMode) {
+      statsBoxEl?.classList.add('hidden');
+      rhythmBreakdownEl?.classList.add('hidden');
+      if (assessmentLabelEl) assessmentLabelEl.innerText = 'Kid Star Reward';
+      this.renderKidCelebration(displayStars);
+    } else {
+      statsBoxEl?.classList.remove('hidden');
+      rhythmBreakdownEl?.classList.remove('hidden');
+      if (assessmentLabelEl) assessmentLabelEl.innerText = 'Accuracy Assessment';
+      this.clearKidCelebration();
+    }
     
     const overallScore = Math.round(((summary.accuracy ?? 100) + (summary.rhythmAccuracy ?? 100)) / 2);
     if (overallEl) {
@@ -3073,6 +3114,245 @@ class App {
 
   closeScorecard() {
     this.modalScorecard.classList.remove('open');
+    this.clearKidCelebration();
+  }
+
+  /**
+   * Compute 1-3 stars from the average of Pitch and Rhythm accuracy for Kid Mode.
+   */
+  getKidStars(pitchAcc, rhythmAcc) {
+    const avg = Math.round(((pitchAcc ?? 100) + (rhythmAcc ?? 100)) / 2);
+    if (avg >= 85) return 3;
+    if (avg >= 60) return 2;
+    return 1;
+  }
+
+  /**
+   * Enable or disable Kid Mode and update settings & HUD immediately.
+   */
+  setKidMode(enabled) {
+    this.kidMode = !!enabled;
+    localStorage.setItem('midiscope_kid_mode', this.kidMode ? 'true' : 'false');
+    const toggle = document.getElementById('toggle-kid-mode');
+    if (toggle) toggle.checked = this.kidMode;
+
+    if (this.trainer && this.trainer.currentMelody) {
+      this.trainer.notifyState();
+    } else if (this.kidMode) {
+      this.practicePitchPill?.classList.add('hidden');
+      this.practiceRhythmPill?.classList.add('hidden');
+      if (this.practiceOverallDisplay) {
+        this.practiceOverallDisplay.innerText = '⭐⭐⭐';
+        this.practiceOverallDisplay.className = 'text-base sm:text-lg font-black text-amber-400 tracking-wide';
+      }
+    } else {
+      this.practicePitchPill?.classList.remove('hidden');
+      this.practiceRhythmPill?.classList.remove('hidden');
+    }
+  }
+
+  /**
+   * Clear Kid Mode celebration elements from the scorecard & screen overlay.
+   */
+  clearKidCelebration() {
+    const stage = document.getElementById('score-kid-celebration');
+    const overlay = document.getElementById('kid-celebration-overlay');
+    if (stage) {
+      stage.innerHTML = '';
+      stage.classList.add('hidden');
+    }
+    if (overlay) {
+      overlay.innerHTML = '';
+      overlay.classList.add('hidden');
+    }
+  }
+
+  /**
+   * Render Kid Mode celebrations based on star rating:
+   * - 1 star: random/different fun sticker on screen
+   * - 2 stars: various party decorations (bunting, balloons, confetti)
+   * - 3 stars: big interactive piñata + candy/confetti shower
+   */
+  renderKidCelebration(stars) {
+    const stage = document.getElementById('score-kid-celebration');
+    const overlay = document.getElementById('kid-celebration-overlay');
+    if (!stage || !overlay) return;
+
+    stage.innerHTML = '';
+    overlay.innerHTML = '';
+    stage.classList.remove('hidden');
+    overlay.classList.remove('hidden');
+
+    if (stars === 1) {
+      const stickers = [
+        { emoji: '🦄', label: 'Magical Unicorn', bg: 'linear-gradient(135deg, #ec4899, #8b5cf6)' },
+        { emoji: '🦖', label: 'Dino Champ', bg: 'linear-gradient(135deg, #10b981, #059669)' },
+        { emoji: '🚀', label: 'Space Rocket', bg: 'linear-gradient(135deg, #3b82f6, #6366f1)' },
+        { emoji: '🐼', label: 'Cool Panda', bg: 'linear-gradient(135deg, #06b6d4, #0284c7)' },
+        { emoji: '🦊', label: 'Clever Fox', bg: 'linear-gradient(135deg, #f97316, #ef4444)' },
+        { emoji: '🐙', label: 'Happy Octopus', bg: 'linear-gradient(135deg, #a855f7, #ec4899)' },
+        { emoji: '🦋', label: 'Rainbow Butterfly', bg: 'linear-gradient(135deg, #14b8a6, #3b82f6)' },
+        { emoji: '🐸', label: 'Super Frog', bg: 'linear-gradient(135deg, #22c55e, #84cc16)' },
+        { emoji: '🦁', label: 'Brave Lion', bg: 'linear-gradient(135deg, #f59e0b, #ea580c)' },
+        { emoji: '🐳', label: 'Splashy Whale', bg: 'linear-gradient(135deg, #0ea5e9, #2563eb)' },
+        { emoji: '🐝', label: 'Busy Bee', bg: 'linear-gradient(135deg, #eab308, #f59e0b)' },
+        { emoji: '🦉', label: 'Wise Owl', bg: 'linear-gradient(135deg, #8b5cf6, #4f46e5)' },
+        { emoji: '🐢', label: 'Turbo Turtle', bg: 'linear-gradient(135deg, #10b981, #14b8a6)' },
+        { emoji: '🐧', label: 'Party Penguin', bg: 'linear-gradient(135deg, #38bdf8, #818cf8)' },
+        { emoji: '🐨', label: 'Cozy Koala', bg: 'linear-gradient(135deg, #64748b, #475569)' },
+        { emoji: '🌟', label: 'Shooting Star', bg: 'linear-gradient(135deg, #f59e0b, #ec4899)' }
+      ];
+
+      let idx = Math.floor(Math.random() * stickers.length);
+      if (idx === this.lastKidStickerIndex && stickers.length > 1) {
+        idx = (idx + 1 + Math.floor(Math.random() * (stickers.length - 1))) % stickers.length;
+      }
+      this.lastKidStickerIndex = idx;
+      const sticker = stickers[idx];
+
+      stage.innerHTML = `
+        <div class="kid-sticker-badge" style="background: ${sticker.bg};">
+          <div class="kid-sticker-emoji">${sticker.emoji}</div>
+          <div class="kid-sticker-label">${sticker.label}</div>
+        </div>
+        <div class="text-xs font-bold text-amber-300 mt-3">✨ You unlocked a new sticker! ✨</div>
+      `;
+
+      const floatPositions = [
+        { top: '14%', left: '10%', delay: '0s' },
+        { top: '20%', right: '12%', delay: '0.4s' },
+        { bottom: '18%', left: '14%', delay: '0.8s' },
+        { bottom: '22%', right: '10%', delay: '1.1s' }
+      ];
+      floatPositions.forEach((pos, i) => {
+        const el = document.createElement('div');
+        el.className = 'kid-sticker-float';
+        el.innerText = i % 2 === 0 ? sticker.emoji : '✨';
+        el.style.animationDelay = pos.delay;
+        if (pos.top) el.style.top = pos.top;
+        if (pos.bottom) el.style.bottom = pos.bottom;
+        if (pos.left) el.style.left = pos.left;
+        if (pos.right) el.style.right = pos.right;
+        overlay.appendChild(el);
+      });
+    } else if (stars === 2) {
+      stage.innerHTML = `
+        <div class="kid-decor-card">
+          <div class="text-3xl tracking-widest">🎈 🎊 🎉 🎀 🎈</div>
+          <div class="text-sm font-black text-amber-300">Awesome! Party Decorations Unlocked!</div>
+          <div class="text-[11px] text-slate-300">Play again even smoother for the big Piñata!</div>
+        </div>
+      `;
+
+      const bunting = document.createElement('div');
+      bunting.className = 'kid-bunting-row';
+      const colors = ['#f43f5e', '#f59e0b', '#10b981', '#38bdf8', '#a855f7', '#ec4899'];
+      for (let i = 0; i < 18; i++) {
+        const p = document.createElement('div');
+        p.className = 'kid-pennant';
+        p.style.setProperty('--pennant-color', colors[i % colors.length]);
+        p.style.animationDelay = `${(i % 4) * 0.25}s`;
+        bunting.appendChild(p);
+      }
+      overlay.appendChild(bunting);
+
+      const balloonEmojis = ['🎈', '🎈', '🎈', '🎉', '🎈', '🎈'];
+      balloonEmojis.forEach((em, i) => {
+        const b = document.createElement('div');
+        b.className = 'kid-balloon';
+        b.innerText = em;
+        b.style.left = `${8 + i * 16}%`;
+        b.style.setProperty('--rise-dur', `${5.5 + (i % 3) * 1.4}s`);
+        b.style.animationDelay = `${i * 0.55}s`;
+        overlay.appendChild(b);
+      });
+
+      for (let i = 0; i < 28; i++) {
+        const c = document.createElement('div');
+        c.className = 'kid-confetti-piece';
+        c.style.left = `${(i * 3.6) % 100}%`;
+        c.style.backgroundColor = colors[i % colors.length];
+        c.style.setProperty('--fall-dur', `${3.2 + (i % 5) * 0.55}s`);
+        c.style.animationDelay = `${(i % 7) * 0.35}s`;
+        overlay.appendChild(c);
+      }
+    } else {
+      stage.innerHTML = `
+        <div id="kid-pinata-stage" class="kid-pinata-stage" title="Tap the Piñata!">
+          <div id="kid-pinata-swing" class="kid-pinata-swing">
+            <svg width="168" height="176" viewBox="0 0 180 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <line x1="90" y1="0" x2="90" y2="34" stroke="#FDE047" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="90" cy="34" r="5" fill="#FDE047"/>
+              <polygon points="90,26 106,58 74,58" fill="#EC4899" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"/>
+              <polygon points="18,95 54,78 54,112" fill="#38BDF8" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"/>
+              <polygon points="162,95 126,78 126,112" fill="#10B981" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"/>
+              <polygon points="48,162 66,125 84,142" fill="#A855F7" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"/>
+              <polygon points="132,162 114,125 96,142" fill="#F97316" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"/>
+              <circle cx="90" cy="95" r="46" fill="#F43F5E" stroke="#FFFFFF" stroke-width="3"/>
+              <clipPath id="pinata-body-clip">
+                <circle cx="90" cy="95" r="44"/>
+              </clipPath>
+              <g clip-path="url(#pinata-body-clip)">
+                <rect x="40" y="50" width="100" height="18" fill="#F59E0B"/>
+                <rect x="40" y="68" width="100" height="18" fill="#FACC15"/>
+                <rect x="40" y="86" width="100" height="18" fill="#22C55E"/>
+                <rect x="40" y="104" width="100" height="18" fill="#38BDF8"/>
+                <rect x="40" y="122" width="100" height="22" fill="#A855F7"/>
+              </g>
+              <circle cx="76" cy="90" r="5" fill="#0F172A"/>
+              <circle cx="104" cy="90" r="5" fill="#0F172A"/>
+              <circle cx="77.5" cy="88.5" r="1.8" fill="#FFFFFF"/>
+              <circle cx="105.5" cy="88.5" r="1.8" fill="#FFFFFF"/>
+              <path d="M78 103 Q90 114 102 103" stroke="#0F172A" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+              <path d="M50 162 Q44 176 52 186" stroke="#EC4899" stroke-width="4" stroke-linecap="round"/>
+              <path d="M90 140 Q86 164 94 182" stroke="#FACC15" stroke-width="4" stroke-linecap="round"/>
+              <path d="M130 162 Q136 176 128 186" stroke="#38BDF8" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="text-xs font-black text-amber-300 mt-1">🪅 Big Piñata! Tap it for more candy! 🍬</div>
+        </div>
+      `;
+
+      const pinataStage = document.getElementById('kid-pinata-stage');
+      const pinataSwing = document.getElementById('kid-pinata-swing');
+      if (pinataStage && pinataSwing) {
+        pinataStage.addEventListener('click', () => {
+          pinataSwing.classList.remove('hit');
+          void pinataSwing.offsetWidth;
+          pinataSwing.classList.add('hit');
+          const candies = ['🍬', '🍭', '🍫', '🎉', '✨', '⭐'];
+          for (let i = 0; i < 8; i++) {
+            const c = document.createElement('div');
+            c.className = 'kid-candy-float';
+            c.innerText = candies[i % candies.length];
+            c.style.left = `${20 + Math.random() * 60}%`;
+            c.style.setProperty('--fall-dur', `${2.2 + Math.random() * 1.5}s`);
+            overlay.appendChild(c);
+          }
+        });
+      }
+
+      const colors = ['#f43f5e', '#facc15', '#22c55e', '#38bdf8', '#a855f7', '#ec4899'];
+      for (let i = 0; i < 36; i++) {
+        const c = document.createElement('div');
+        c.className = 'kid-confetti-piece';
+        c.style.left = `${(i * 2.8) % 100}%`;
+        c.style.backgroundColor = colors[i % colors.length];
+        c.style.setProperty('--fall-dur', `${2.8 + (i % 5) * 0.5}s`);
+        c.style.animationDelay = `${(i % 6) * 0.28}s`;
+        overlay.appendChild(c);
+      }
+      const candies = ['🍬', '🍭', '🍫', '🎊', '🎉', '✨'];
+      for (let i = 0; i < 14; i++) {
+        const candy = document.createElement('div');
+        candy.className = 'kid-candy-float';
+        candy.innerText = candies[i % candies.length];
+        candy.style.left = `${4 + i * 7}%`;
+        candy.style.setProperty('--fall-dur', `${3.2 + (i % 4) * 0.6}s`);
+        candy.style.animationDelay = `${(i % 5) * 0.4}s`;
+        overlay.appendChild(candy);
+      }
+    }
   }
 
   /**
@@ -4795,6 +5075,16 @@ class App {
     document.getElementById('settings-staff-layout')?.addEventListener('change', (e) => {
       this.setStaffLayout(e.target.value);
     });
+
+    // Kid Mode Toggle in Settings
+    const kidModeToggle = document.getElementById('toggle-kid-mode');
+    if (kidModeToggle) {
+      kidModeToggle.checked = this.kidMode;
+      kidModeToggle.addEventListener('change', (e) => {
+        this.setKidMode(e.target.checked);
+        this.showToast(this.kidMode ? '🧒 Kid Mode ON: Stars & Fun Rewards!' : 'Kid Mode OFF: Detailed Percentages', 'info');
+      });
+    }
 
     // Bass Clef Visibility in Settings
     const bassClefSelect = document.getElementById('settings-bass-clef');
