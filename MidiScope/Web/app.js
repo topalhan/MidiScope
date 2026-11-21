@@ -3018,18 +3018,26 @@ class App {
       }
     }
 
-    if (summary.mode === 'pitch_perfect') {
-      titleEl.innerText = summary.stars === 3 ? 'Pitch Perfect Mastery!' : summary.stars === 2 ? 'Great Pitch Accuracy!' : 'Keep Practicing Pitches!';
-      if (summary.stars === 3) {
+    if (this.kidMode) {
+      if (displayStars === 3) {
+        feedbackMsgEl.innerText = '🪅 Amazing job! You earned the Big Piñata!';
+      } else if (displayStars === 2) {
+        feedbackMsgEl.innerText = '🎈 Great playing! Look at all those party decorations!';
+      } else {
+        feedbackMsgEl.innerText = '🌟 Nice try! You earned a fun sticker — play again to collect another!';
+      }
+    } else if (summary.mode === 'pitch_perfect') {
+      titleEl.innerText = displayStars === 3 ? 'Pitch Perfect Mastery!' : displayStars === 2 ? 'Great Pitch Accuracy!' : 'Keep Practicing Pitches!';
+      if (displayStars === 3) {
         feedbackMsgEl.innerText = '🎯 Flawless Pitch Perfect! Every single pitch struck accurately with zero missed notes.';
-      } else if (summary.stars === 2) {
+      } else if (displayStars === 2) {
         feedbackMsgEl.innerText = '👍 Solid pitch recognition! Review any tricky notes using the Review button.';
       } else {
         feedbackMsgEl.innerText = '💪 Good effort! Take your time to locate each pitch on the keyboard.';
       }
-    } else if (summary.stars === 3) {
+    } else if (displayStars === 3) {
       feedbackMsgEl.innerText = '🌟 Outstanding! Flawless pitch accuracy and spot-on rhythm timing with the metronome.';
-    } else if (summary.stars === 2) {
+    } else if (displayStars === 2) {
       feedbackMsgEl.innerText = '👍 Solid playing! Try locking right onto each metronome click to earn 3 stars.';
     } else {
       feedbackMsgEl.innerText = '💪 Good effort! Follow the metronome pulse and highlighted keys to build rhythm speed.';
@@ -3059,7 +3067,7 @@ class App {
 
     if (mistakesSection && mistakesList) {
       mistakesList.innerHTML = '';
-      if (totalReviewIssues > 0 && Array.isArray(summary.noteResults)) {
+      if (!this.kidMode && totalReviewIssues > 0 && Array.isArray(summary.noteResults)) {
         mistakesSection.classList.remove('hidden');
         if (mistakesCountBadge) {
           mistakesCountBadge.innerText = `${totalReviewIssues} ${totalReviewIssues === 1 ? 'Issue' : 'Issues'}`;
@@ -3102,6 +3110,8 @@ class App {
       }
     }
 
+    const card = this.modalScorecard.querySelector('.modal-card');
+    if (card) card.scrollTop = 0;
     this.modalScorecard.classList.add('open');
   }
 
@@ -3113,6 +3123,8 @@ class App {
   }
 
   closeScorecard() {
+    const card = this.modalScorecard.querySelector('.modal-card');
+    if (card) card.scrollTop = 0;
     this.modalScorecard.classList.remove('open');
     this.clearKidCelebration();
   }
@@ -4645,6 +4657,9 @@ class App {
     // Close modal on outside click
     this.modalMelodySelect?.addEventListener('click', (e) => {
       if (e.target === this.modalMelodySelect) this.closeMelodyModal();
+    });
+    document.getElementById('btn-close-scorecard')?.addEventListener('click', () => {
+      this.closeScorecard();
     });
     this.modalScorecard?.addEventListener('click', (e) => {
       if (e.target === this.modalScorecard) this.closeScorecard();

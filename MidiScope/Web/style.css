@@ -1116,7 +1116,8 @@ body {
   z-index: 70;
 }
 
-#modal-export-session .modal-card {
+#modal-export-session .modal-card,
+#modal-scorecard .modal-card {
   max-height: 90vh;
   overflow-y: auto;
 }
