@@ -48,17 +48,60 @@
       color: var(--accent);
       font-size: 0.88rem;
     }
-    .code-block {
+    .install-options {
+      display: grid;
+      gap: 0.9rem;
+      margin-top: 1.1rem;
+    }
+    .install-box {
       background: #06090f;
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 1rem 1.15rem;
+      overflow: hidden;
+    }
+    .install-box-hdr {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.55rem 1rem;
+      background: rgba(16, 22, 34, 0.85);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .install-box-hdr strong {
+      color: var(--text);
+    }
+    .copy-cmd-btn {
+      background: rgba(34, 211, 238, 0.1);
+      color: var(--accent);
+      border: 1px solid rgba(34, 211, 238, 0.3);
+      border-radius: 6px;
+      padding: 0.2rem 0.6rem;
       font-family: var(--font-mono);
-      font-size: 0.84rem;
+      font-size: 0.73rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .copy-cmd-btn:hover {
+      background: rgba(34, 211, 238, 0.2);
+    }
+    pre.code-block {
+      margin: 0;
+      padding: 0.9rem 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
       color: #e2e8f0;
+      white-space: pre;
       overflow-x: auto;
-      margin: 0.75rem 0 1.25rem;
-      line-height: 1.65;
+      line-height: 1.7;
+    }
+    pre.code-block .prompt {
+      color: var(--accent);
+      user-select: none;
     }
     .step-badge {
       display: inline-block;
@@ -135,12 +178,24 @@
           <a class="btn btn-secondary" href="/download/linux-sha256">SHA256SUMS.txt</a>
         </div>
 
-        <div class="code-block"># Option A: Debian / Ubuntu / Mint / Pop!_OS / Ubuntu Studio
-sudo apt install ./nefesynth_1.1.4_amd64.deb
+        <div class="install-options">
+          <div class="install-box">
+            <div class="install-box-hdr">
+              <span><strong>Option A:</strong> Debian / Ubuntu / Mint / Pop!_OS / Ubuntu Studio (<code>.deb</code>)</span>
+              <button type="button" class="copy-cmd-btn" data-copy="sudo apt install ./nefesynth_1.1.4_amd64.deb">Copy</button>
+            </div>
+            <pre class="code-block"><span class="prompt">$ </span>sudo apt install ./nefesynth_1.1.4_amd64.deb</pre>
+          </div>
 
-# Option B: Universal Tarball (Arch, Fedora, openSUSE, NixOS, Debian — no sudo needed)
-tar -xzf NEFESynth-1.1.4-Linux-x86_64.tar.gz
-cd NEFESynth-1.1.4-Linux-x86_64 && ./install.sh</div>
+          <div class="install-box">
+            <div class="install-box-hdr">
+              <span><strong>Option B:</strong> Universal Tarball &mdash; Arch, Fedora, openSUSE, NixOS (no <code>sudo</code> needed)</span>
+              <button type="button" class="copy-cmd-btn" data-copy="tar -xzf NEFESynth-1.1.4-Linux-x86_64.tar.gz&#10;cd NEFESynth-1.1.4-Linux-x86_64 && ./install.sh">Copy</button>
+            </div>
+            <pre class="code-block"><span class="prompt">$ </span>tar -xzf NEFESynth-1.1.4-Linux-x86_64.tar.gz
+<span class="prompt">$ </span>cd NEFESynth-1.1.4-Linux-x86_64 &amp;&amp; ./install.sh</pre>
+          </div>
+        </div>
       </div>
 
       <!-- Step 2: Personal License Key -->
@@ -175,6 +230,18 @@ cd NEFESynth-1.1.4-Linux-x86_64 && ./install.sh</div>
   </div>
 
   <script>
+    document.querySelectorAll('.copy-cmd-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const cmd = btn.getAttribute('data-copy') || '';
+        if (!navigator.clipboard) return;
+        navigator.clipboard.writeText(cmd).then(function () {
+          const prev = btn.textContent;
+          btn.textContent = 'Copied!';
+          setTimeout(function () { btn.textContent = prev; }, 1500);
+        });
+      });
+    });
+
     (function () {
       const params = new URLSearchParams(window.location.search);
       const checkoutId = (params.get('checkout_id') || '').trim();
