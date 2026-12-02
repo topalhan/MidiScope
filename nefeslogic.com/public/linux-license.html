@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEFESynth for Linux (VST3 &amp; Standalone) | Nefes Logic LLC</title>
+  <meta name="description" content="Download NEFESynth for Linux (x86_64 VST3 & ALSA/JACK/PipeWire Standalone) and claim your personal Studio Edition .nefeskey license.">
+  <meta name="theme-color" content="#080b11">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%230f172a'/%3E%3Cpath d='M13 33V15l12 18V15' stroke='%2322d3ee' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cpath d='M30 24c2-4 5-4 7 0' stroke='%23f59e0b' stroke-width='3.5' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/logo.js" defer></script>
+  <style>
+    .license-status-card {
+      border: 1px solid rgba(34, 211, 238, 0.38);
+      background: linear-gradient(180deg, rgba(16, 22, 34, 0.96), rgba(11, 15, 23, 0.96));
+      border-radius: 14px;
+      padding: 1.75rem;
+      margin-bottom: 2rem;
+    }
+    .license-status-card.ready {
+      border-color: rgba(16, 185, 129, 0.55);
+      box-shadow: 0 0 36px rgba(16, 185, 129, 0.09);
+    }
+    .license-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.85rem;
+      margin: 1.15rem 0 1.35rem;
+      padding: 1rem;
+      background: rgba(8, 11, 17, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.9rem;
+    }
+    .license-meta-grid span.lbl {
+      display: block;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 0.15rem;
+    }
+    .license-meta-grid code {
+      font-family: var(--font-mono);
+      color: var(--accent);
+      font-size: 0.88rem;
+    }
+    .code-block {
+      background: #06090f;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      color: #e2e8f0;
+      overflow-x: auto;
+      margin: 0.75rem 0 1.25rem;
+      line-height: 1.65;
+    }
+    .step-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(34, 211, 238, 0.1);
+      border: 1px solid rgba(34, 211, 238, 0.3);
+      border-radius: 999px;
+      padding: 0.18rem 0.65rem;
+      margin-bottom: 0.6rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <a href="/" class="brand" aria-label="Nefes Logic Home">
+        <canvas class="brand-wave-logo" width="208" height="42" role="img" aria-label="NEFES LOGIC"></canvas>
+      </a>
+      <ul>
+        <li><a href="/#products">Products</a></li>
+        <li><a href="/linux-license.html" aria-current="page">Linux</a></li>
+        <li><a href="/troubleshooting.html">Troubleshooting</a></li>
+        <li><a href="/privacy.html">Privacy</a></li>
+        <li><a href="/terms.html">Terms</a></li>
+      </ul>
+    </nav>
+
+    <header class="compact">
+      <h1>nefesynth for Linux (x86_64)</h1>
+      <p class="lead">Native VST3 plug-in &amp; ALSA / PipeWire-JACK Standalone synthesizer with 100% offline personal <code>.nefeskey</code> licensing.</p>
+    </header>
+
+    <main>
+      <!-- Dynamic Post-Checkout Claim Card (shown automatically when ?checkout_id=... is present) -->
+      <section id="claim-section" class="license-status-card" hidden>
+        <span class="step-badge" id="claim-kicker">VERIFYING POLAR CHECKOUT...</span>
+        <h2 id="claim-title" style="margin-bottom: 0.45rem;">Preparing your personal Studio Edition license&hellip;</h2>
+        <p id="claim-desc" style="color: var(--muted);">Verifying your Polar.sh order and signing your offline Ed25519 <code>.nefeskey</code> file.</p>
+
+        <div id="claim-details" class="license-meta-grid" hidden>
+          <div>
+            <span class="lbl">Registered Owner</span>
+            <strong id="lic-owner">&mdash;</strong>
+          </div>
+          <div>
+            <span class="lbl">Licensed Email</span>
+            <code id="lic-email">&mdash;</code>
+          </div>
+          <div>
+            <span class="lbl">Edition &amp; License ID</span>
+            <code id="lic-id">&mdash;</code>
+          </div>
+        </div>
+
+        <div class="product-actions" id="claim-actions" hidden>
+          <a id="download-key-btn" class="btn" href="#">Download Personal .nefeskey</a>
+        </div>
+      </section>
+
+      <!-- Step 1: Binary Downloads -->
+      <div class="card product" style="margin-bottom: 1.75rem;">
+        <span class="step-badge">STEP 1 &bull; INSTALL LINUX BINARIES</span>
+        <h2 style="margin-bottom: 0.5rem;">Download NEFESynth v1.1.4 (Linux x86_64)</h2>
+        <p style="color: var(--muted); margin-bottom: 1rem;">
+          Compiled against a portable <code>glibc 2.35</code> baseline with zero online telemetry or background daemons. Includes both <strong>NEFESYNTH Standalone</strong> (ALSA + JACK / PipeWire-JACK), <strong>NEFESYNTH.vst3</strong> (Reaper, Bitwig, Ardour, Renoise), all 215+ wind-calibrated presets, and our BlueZ <code>7.5 ms</code> BLE-MIDI tuning helper.
+        </p>
+
+        <div class="product-actions" style="margin-bottom: 1.25rem;">
+          <a class="btn" href="/download/linux-deb">Ubuntu / Debian / Mint (.deb)</a>
+          <a class="btn btn-secondary" href="/download/linux-tar">Universal Linux (.tar.gz &bull; All Distros)</a>
+          <a class="btn btn-secondary" href="/download/linux-sha256">SHA256SUMS.txt</a>
+        </div>
+
+        <div class="code-block"># Option A: Debian / Ubuntu / Mint / Pop!_OS / Ubuntu Studio
+sudo apt install ./nefesynth_1.1.4_amd64.deb
+
+# Option B: Universal Tarball (Arch, Fedora, openSUSE, NixOS, Debian — no sudo needed)
+tar -xzf NEFESynth-1.1.4-Linux-x86_64.tar.gz
+cd NEFESynth-1.1.4-Linux-x86_64 && ./install.sh</div>
+      </div>
+
+      <!-- Step 2: Personal License Key -->
+      <div class="card product" style="margin-bottom: 2.5rem;">
+        <span class="step-badge">STEP 2 &bull; UNLOCK STUDIO EDITION ($0+ PAY WHAT YOU WANT)</span>
+        <h2 style="margin-bottom: 0.5rem;">Claim Your Personal <code>.nefeskey</code> License</h2>
+        <p style="color: var(--muted); margin-bottom: 1rem;">
+          Out of the box, the Linux binary runs in <strong>Soundcheck (Free)</strong> mode so you can verify your EWI, audio buffer latency, and breath response first. To unlock all 215+ presets, <code>.nefes</code> patch saving, and full DAW state recall, claim your owner-registered <strong>Studio Edition</strong> key via Polar.sh&mdash;enter <strong>$0</strong> for free, or chip in any amount to support native Linux audio development:
+        </p>
+
+        <div class="product-actions" style="margin-bottom: 1.25rem;">
+          <a class="btn" href="/checkout/linux">Get Personal Linux Key ($0+ Pay What You Want)</a>
+        </div>
+
+        <p style="color: var(--muted); font-size: 0.92rem;">
+          <strong>100% Offline Activation:</strong> Open NEFESYNTH (Standalone or VST3), click the Edition badge in the top bar &rarr; <strong><code>LOAD .NEFESKEY</code></strong>, or copy your file directly to <code>~/.config/NEFESYNTH/license.nefeskey</code>. Personal licenses are registered to your name &amp; email and are non-transferable.
+        </p>
+      </div>
+    </main>
+
+    <footer>
+      <div>
+        &copy; 2026 <strong>Nefes Logic LLC</strong> &bull;
+        <a href="mailto:info@nefeslogic.com">info@nefeslogic.com</a>
+      </div>
+      <div class="footer-links">
+        <a href="/troubleshooting.html">Troubleshooting</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const checkoutId = (params.get('checkout_id') || '').trim();
+      if (!checkoutId) return;
+
+      const section = document.getElementById('claim-section');
+      const kicker = document.getElementById('claim-kicker');
+      const title = document.getElementById('claim-title');
+      const desc = document.getElementById('claim-desc');
+      const details = document.getElementById('claim-details');
+      const actions = document.getElementById('claim-actions');
+      const dlBtn = document.getElementById('download-key-btn');
+
+      section.hidden = false;
+
+      let attempts = 0;
+      async function pollClaim() {
+        attempts += 1;
+        try {
+          const resp = await fetch('/api/claimLicense?checkout_id=' + encodeURIComponent(checkoutId) + '&format=json', {
+            headers: { 'Accept': 'application/json' }
+          });
+          const data = await resp.json();
+          if (!resp.ok) {
+            if ((resp.status === 503 || resp.status === 404 || resp.status === 409) && attempts < 6) {
+              setTimeout(pollClaim, 1800);
+              return;
+            }
+            kicker.textContent = 'CHECKOUT STATUS';
+            title.textContent = 'Could not retrieve license yet';
+            desc.textContent = data.error || 'Please refresh this page in a few seconds or contact info@nefeslogic.com.';
+            return;
+          }
+
+          section.classList.add('ready');
+          kicker.textContent = 'LICENSE READY \u2022 OFFLINE ED25519 VERIFIED';
+          title.textContent = 'Your Personal NEFESynth Linux License is Ready!';
+          desc.textContent = 'Save your .nefeskey file below, then click LOAD .NEFESKEY inside NEFESYNTH (or place it in ~/.config/NEFESYNTH/license.nefeskey).';
+
+          document.getElementById('lic-owner').textContent = data.ownerName;
+          document.getElementById('lic-email').textContent = data.ownerEmail;
+          document.getElementById('lic-id').textContent = String(data.tier || 'studio').toUpperCase() + ' \u2022 ' + data.licenseId;
+
+          const blob = new Blob([JSON.stringify(data.nefeskey, null, 2) + '\n'], { type: 'application/json' });
+          const blobUrl = URL.createObjectURL(blob);
+          dlBtn.href = blobUrl;
+          dlBtn.download = data.fileName || 'license.nefeskey';
+          dlBtn.textContent = 'Download ' + (data.fileName || 'license.nefeskey');
+
+          details.hidden = false;
+          actions.hidden = false;
+        } catch (err) {
+          if (attempts < 4) {
+            setTimeout(pollClaim, 2000);
+            return;
+          }
+          kicker.textContent = 'NETWORK ERROR';
+          title.textContent = 'Unable to reach license server';
+          desc.textContent = 'Please refresh this page or email info@nefeslogic.com with your Polar receipt.';
+        }
+      }
+
+      pollClaim();
+    })();
+  </script>
+</body>
+</html>

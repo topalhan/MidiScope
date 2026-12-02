@@ -1,0 +1,17 @@
+{
+  "name": "nefeslogic-functions",
+  "version": "1.0.0",
+  "description": "Polar.sh webhook & Ed25519 personal .nefeskey issuer for NEFESynth",
+  "type": "module",
+  "main": "index.js",
+  "engines": {
+    "node": "22"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "firebase-admin": "^13.0.0",
+    "firebase-functions": "^6.3.0"
+  }
+}

@@ -1,63 +1,215 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hello World</title>
-  <style>
-    :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-    }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nefes Logic LLC | Electronic Music &amp; Software Synthesizers</title>
+  <meta name="description" content="Nefes Logic LLC is a Software and Digital Media Publishing company focused on electronic music, electronic wind instruments, and software synthesizers.">
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+  <meta property="og:title" content="Nefes Logic LLC | Electronic Music &amp; Software Synthesizers">
+  <meta property="og:description" content="Software and Digital Media Publishing company building breath-first software synthesizers for electronic wind instruments.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nefeslogic.com/">
 
-    body {
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top, #1e293b, var(--bg));
-      color: var(--text);
-      padding: 1.5rem;
-    }
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Nefes Logic LLC">
+  <meta name="apple-itunes-app" content="app-id=6837870385">
+  <meta name="theme-color" content="#080b11">
 
-    main {
-      background: var(--card);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 1rem;
-      padding: 3rem 4rem;
-      text-align: center;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
-    }
-
-    h1 {
-      font-size: clamp(2.25rem, 5vw, 3.5rem);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      background: linear-gradient(135deg, #ffffff, var(--accent));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 0.75rem;
-    }
-
-    p {
-      color: var(--muted);
-      font-size: 1.1rem;
-    }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%230f172a'/%3E%3Cpath d='M13 33V15l12 18V15' stroke='%2322d3ee' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cpath d='M30 24c2-4 5-4 7 0' stroke='%23f59e0b' stroke-width='3.5' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/logo.js" defer></script>
 </head>
 <body>
-  <main>
-    <h1>Hello, World!</h1>
-    <p>Welcome to your new web page.</p>
-  </main>
+  <div class="container">
+    <nav>
+      <a href="/" class="brand" aria-label="Nefes Logic Home">
+        <canvas class="brand-wave-logo" width="208" height="42" role="img" aria-label="NEFES LOGIC"></canvas>
+      </a>
+      <ul>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#breath-first">Why Breath-First</a></li>
+        <li><a href="/troubleshooting.html">Troubleshooting</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="/privacy.html">Privacy</a></li>
+        <li><a href="/terms.html">Terms</a></li>
+      </ul>
+    </nav>
+
+    <header>
+      <h1>Bridging human expression, music, and logic.</h1>
+      <p class="lead">Nefes Logic LLC is a Software and Digital Media Publishing company dedicated to electronic music, electronic wind instruments, and software synthesizers.</p>
+    </header>
+
+    <main>
+      <section id="products">
+        <h2 class="section-title">Products</h2>
+        <div class="card product">
+          <div class="product-header">
+            <canvas class="product-wave-logo" width="220" height="52" role="img" aria-label="nefesynth"></canvas>
+            <span class="badge badge-live">Live on App Store</span>
+          </div>
+          <p class="subtitle">Breath-First Synthesizer for Electronic Wind Instruments &mdash; Your Lungs Are the Envelope</p>
+          <p>nefesynth is a cross-platform physical-modeling &amp; virtual-analog hybrid synthesizer built from the ground up for both high-end wind controllers (Akai EWI, Roland Aerophone, NuRAD, Yamaha WX, Aodyo Sylphyo) and beginner EWIs from Carry-On, Vangoa, and Eastar. Instead of adapting keyboard presets as an afterthought, your airstream lives directly inside the oscillator, waveguide bore, and 3D bell.</p>
+          <ul class="feature-list">
+            <li>Breath acceleration (dB/dt) tongue bark, Schmitt-trigger altissimo hysteresis &amp; 3 physical bore geometries</li>
+            <li>Race-free EWI legato engine, 5.5 ms optical key debounce, wireless BLE prediction &amp; dual USB+BLE arbitration</li>
+            <li>Sub-millisecond asymmetric de-zippering (&gt;60 dB click-free dynamic range) &amp; ultra-low-latency audio</li>
+            <li>215+ wind-calibrated presets across Standalone, VST3, AU &amp; iOS/iPadOS/macOS AUv3</li>
+          </ul>
+          <div class="platforms">
+            <a class="tag tag-live" href="https://apps.apple.com/app/nefesynth/id6837870385" target="_blank" rel="noopener noreferrer">iOS &amp; iPadOS (AUv3) &bull; Live</a>
+            <span class="tag">macOS (AUv3 / VST3 / AU)</span>
+            <span class="tag">Android</span>
+            <span class="tag">Windows (VST3 / ASIO)</span>
+            <a class="tag tag-live" href="/linux-license.html">Linux (VST3 / JACK) &bull; Download</a>
+          </div>
+          <div class="product-actions">
+            <a class="btn" href="https://apps.apple.com/app/nefesynth/id6837870385" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-1.15 1.85-1.01 2.95 1.07.08 2.16-.52 2.83-1.33"/>
+              </svg>
+              Download on the App Store
+            </a>
+            <a class="btn btn-secondary" href="/linux-license.html">Linux Download &amp; Free Key</a>
+            <a class="btn btn-secondary" href="#breath-first">Why Breath-First?</a>
+            <a class="btn btn-secondary" href="/troubleshooting.html">Connection &amp; Troubleshooting</a>
+            <a class="btn btn-secondary" href="mailto:info@nefeslogic.com?subject=nefesynth%20Desktop%20%26%20Android%20Updates">Desktop &amp; Android Updates</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="breath-first">
+        <h2 class="section-title">Why Breath-First? (Beyond ADSR &amp; CC2 Mapping)</h2>
+
+        <div class="pitch-quote">
+          <div class="tagline">Stop triggering timers. Start shaping air.</div>
+          <p><strong>Most software synths are built around an on/off switch; nefesynth is built around a living stream of air.</strong></p>
+          <p>Traditional ADSR synths assume you strike a key, fire a pre-programmed timer (Attack, Decay, Sustain, Release), and wait for the envelope to play out. Even when you map Breath (<code>CC2</code> / <code>CC11</code>) to volume and filter cutoff in a standard synth, you just get a hands-free volume pedal taped to a wah pedal&mdash;lifting a curtain over a static oscillator. <strong>nefesynth removes the timer and puts your lungs directly inside the physical model</strong>, capturing tongue acceleration, whisper-to-overblow hysteresis, real EWI fingering physics, and 3D bell motion out of the box.</p>
+        </div>
+
+        <div class="comparison-wrap" role="region" aria-label="Breath-First vs Traditional ADSR Synths" tabindex="0">
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th>Musical Dimension</th>
+                <th>Traditional ADSR + CC2 Mapping</th>
+                <th class="col-nefes">Breath-First Synth (nefesynth)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Core Metaphor</td>
+                <td>Trigger &amp; Timer (fire-and-forget switch)</td>
+                <td class="col-nefes">Continuous Energy (no air = no sound)</td>
+              </tr>
+              <tr>
+                <td>Note Contour</td>
+                <td>Pre-drawn before you play the note</td>
+                <td class="col-nefes">Shaped live, millisecond by millisecond</td>
+              </tr>
+              <tr>
+                <td>Staccato vs. Swell</td>
+                <td>Requires changing Attack/Release or keyswitching</td>
+                <td class="col-nefes">Handled naturally on a single preset by how you blow &amp; tongue</td>
+              </tr>
+              <tr>
+                <td>Post-Note Expression</td>
+                <td>Locked after Note-On velocity unless automated</td>
+                <td class="col-nefes">Swell, dip, bark, overblow, flutter, and fade mid-note at will</td>
+              </tr>
+              <tr>
+                <td>Legato Transitions</td>
+                <td>Prone to envelope re-trigger clicks or flat sustain</td>
+                <td class="col-nefes">Seamless fingered slurs while air pressure dynamically evolves</td>
+              </tr>
+              <tr>
+                <td>EWI / Breath Setup</td>
+                <td>Hours of mod-matrix hacking per preset</td>
+                <td class="col-nefes">Calibrated native response across all 215+ presets out of the box</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="subheading">Why nefesynth Beats &ldquo;CC2 &rarr; Volume + Filter Cutoff&rdquo;</h3>
+        <div class="pillars-grid">
+          <div class="card">
+            <span class="kicker">01 &bull; Breath Acceleration (dB/dt)</span>
+            <h3>Tongue Bark Without Blowing Loud</h3>
+            <p>Standard CC2 mapping only knows how loud you are blowing right now. nefesynth tracks <em>how fast</em> the air arrives: a dual-envelope (<code>1.2 ms</code> vs. <code>14 ms</code>) detector stays at <code>0.0</code> across slow crescendos and fires only on sharp tongued attacks to inject Through-Zero Linear FM, Osc 2 sync bite, +2.4 octaves of ZDF filter drive, breath-only re-articulation, and <code>0.30x&ndash;5.5x</code> adaptive portamento.</p>
+          </div>
+
+          <div class="card">
+            <span class="kicker">02 &bull; Stateful Nonlinear Physics</span>
+            <h3>Overblow Hysteresis &amp; Bore Coupling</h3>
+            <p>A mod matrix is memoryless (<code>CC2 = 80</code> behaves identically going up and coming down). nefesynth models Schmitt-trigger altissimo hysteresis (blow hard to jump harmonics, then sustain softly without dropping out), bidirectional bore reflections pulling oscillator phase/PWM, curved-lay reed roll (<code>1800 &rarr; 3450 Hz</code>), Burgers&rsquo; brass shockwave, and Feigenbaum <code>f0/2</code> subharmonics.</p>
+          </div>
+
+          <div class="card">
+            <span class="kicker">03 &bull; Real EWI &amp; Wireless MIDI</span>
+            <h3>Built for Hardware &amp; BLE Quirks</h3>
+            <p>Eliminates Note-On / Breath-CC race glitches, bridges monophonic EWI finger-transition gaps (<code>12 ms</code> USB / <code>48 ms</code> BLE), filters optical touch-key cross-fingering blips (<code>5.5 ms</code> debounce), drops delayed <code>15&ndash;80 ms</code> BLE echoes when USB-C and Bluetooth LE are connected simultaneously, and accelerates wireless response via BLE slope prediction &amp; instant attack handoff.</p>
+          </div>
+
+          <div class="card">
+            <span class="kicker">04 &bull; Inside-the-Source Timbre</span>
+            <h3>Sub-ms De-Zippering &amp; 3D Bell Space</h3>
+            <p>Asymmetric <code>0.45 ms</code> attack and 2-pole micro-step de-zippering deliver &gt;60 dB click-free dynamics with zero slew lag across Cylindrical, Conical, and Aero-Jet (<code>&tau; ~ 1/&radic;P</code>) waveguides, PhISEM reed moisture grain, relaxed-bite jazz scoops &amp; <code>-5.5 st</code> horn fall-offs, Ornstein-Uhlenbeck vibrato, and Princeton &ldquo;BoSSA&rdquo; 3D swaying bell projection.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="focus">
+        <h2 class="section-title">What We Build</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>Electronic Wind Instruments</h3>
+            <p>Tools crafted around breath controllers, lip/bite sensors, and expressive wind phrasing from the first note.</p>
+          </div>
+          <div class="card">
+            <h3>Software Synthesizers</h3>
+            <p>Responsive, low-latency synthesis engines designed to run reliably across mobile devices and desktop workstations.</p>
+          </div>
+          <div class="card">
+            <h3>Digital Media Publishing</h3>
+            <p>Independent software, sound libraries, and digital media crafted for electronic musicians and performers.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="about">
+        <h2 class="section-title">About Us</h2>
+        <div class="about-box">
+          <p><strong>Nefes Logic LLC</strong> is a Software and Digital Media Publishing company focusing on electronic music, electronic wind instruments, and software synthesizers.</p>
+          <p>We design and publish focused musical software that bridges acoustic wind expression with modern digital synthesis across mobile and desktop platforms.</p>
+        </div>
+      </section>
+
+      <section id="contact">
+        <h2 class="section-title">Contact Us</h2>
+        <div class="about-box contact-box">
+          <p>For product inquiries, support, press, or legal and privacy requests, reach out to our team.</p>
+          <a class="btn btn-secondary" href="mailto:info@nefeslogic.com">info@nefeslogic.com</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div>
+        &copy; 2026 <strong>Nefes Logic LLC</strong> &bull;
+        <a href="mailto:info@nefeslogic.com">info@nefeslogic.com</a>
+      </div>
+      <div class="footer-links">
+        <a href="/troubleshooting.html">Troubleshooting</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </div>
+    </footer>
+  </div>
 </body>
 </html>

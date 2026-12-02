@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Troubleshooting | Nefes Logic LLC</title>
+  <meta name="description" content="Connection and troubleshooting guide for electronic wind instruments (EWI), phone or PC, and wired speakers with nefesynth.">
+  <meta name="apple-itunes-app" content="app-id=6837870385">
+  <meta name="theme-color" content="#080b11">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%230f172a'/%3E%3Cpath d='M13 33V15l12 18V15' stroke='%2322d3ee' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cpath d='M30 24c2-4 5-4 7 0' stroke='%23f59e0b' stroke-width='3.5' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/logo.js" defer></script>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <a href="/" class="brand" aria-label="Nefes Logic Home">
+        <canvas class="brand-wave-logo" width="208" height="42" role="img" aria-label="NEFES LOGIC"></canvas>
+      </a>
+      <ul>
+        <li><a href="/#products">Products</a></li>
+        <li><a href="/troubleshooting.html" aria-current="page">Troubleshooting</a></li>
+        <li><a href="/#about">About Us</a></li>
+        <li><a href="/#contact">Contact</a></li>
+        <li><a href="/privacy.html">Privacy</a></li>
+        <li><a href="/terms.html">Terms</a></li>
+      </ul>
+    </nav>
+
+    <header class="compact">
+      <h1>Connection &amp; Troubleshooting</h1>
+      <p class="lead">How to connect your electronic wind instrument (EWI), phone or PC, and speaker for reliable, low-latency performance.</p>
+    </header>
+
+    <main>
+      <div class="legal-content">
+        <h2>1. Recommended Signal Chain (Go Wired Everywhere)</h2>
+        <p>For live wind playing, timing and breath response depend on keeping latency as low as possible. We strongly recommend using <strong>wired cables for every connection</strong> in your setup:</p>
+
+        <img
+          class="signal-diagram"
+          src="/ewi-signal-chain.jpg"
+          alt="Recommended wired signal chain: MIDI Device (EWI or Keyboard) connected via USB / OTG cable to Phone or PC, then connected via wired audio cable (no Bluetooth) to Speaker or Headphones."
+        />
+
+        <div class="callout">
+          <strong>Important &mdash; Always Use a Wired Audio Connection to Your Speaker:</strong> Never use Bluetooth speakers or Bluetooth headphones for live playing. Bluetooth audio adds 100&ndash;250 ms of delay, which makes breath articulation and fast passages feel disconnected and unplayable. Always connect your phone or PC to your speaker, amplifier, or headphones with a physical cable.
+        </div>
+
+        <h2>2. Connecting Phone or PC &rarr; Speaker (Audio Output)</h2>
+        <p>Your phone or computer generates the synthesizer audio and sends it out to your speaker or headphones. Keep this link 100% wired:</p>
+        <ul>
+          <li><strong>Phone / Tablet (iOS &amp; Android):</strong> Use a wired 3.5 mm headphone/AUX cable. If your device lacks a headphone jack, use a USB-C or Lightning to 3.5 mm audio adapter (DAC dongle) connected to a wired speaker or headphones.</li>
+          <li><strong>Windows / macOS / Linux PC:</strong> Connect your studio monitors, PA speaker, or headphones directly to the computer&rsquo;s 3.5 mm line/headphone out, or use a USB audio interface with 1/4&quot; TRS / XLR cables for the cleanest signal and lowest latency.</li>
+          <li><strong>Verify Bluetooth Audio is Off:</strong> Even if a cable is plugged in, some phones route audio to a previously paired Bluetooth speaker. Turn off Bluetooth audio or select the wired output in your system audio menu.</li>
+        </ul>
+
+        <h2>3. Connecting EWI &rarr; Phone or PC (MIDI Input)</h2>
+        <p>Use a wired USB connection between your electronic wind instrument and your phone or PC whenever possible. Wired MIDI avoids wireless pairing drops and timing jitter:</p>
+        <ul>
+          <li><strong>PC / Mac / Linux:</strong> Plug your EWI directly into a USB port using a data-capable USB cable (USB-B, USB-C, or USB-MIDI interface for 5-pin DIN).</li>
+          <li><strong>Android:</strong> Connect via a USB-C OTG adapter or direct USB-C to USB-B/C cable. Make sure the cable supports data (some cheap cables are charge-only).</li>
+          <li><strong>iPhone / iPad:</strong> Use an official USB-C or Lightning-to-USB Camera Adapter. If your EWI draws more power than the phone can supply, place a <strong>powered USB hub</strong> between the adapter and the EWI.</li>
+          <li><strong>Bluetooth MIDI (BLE-MIDI):</strong> If your EWI only offers wireless MIDI or you have no adapter on hand, BLE-MIDI can work for casual practice&mdash;just keep your <em>audio output</em> to the speaker strictly wired.</li>
+        </ul>
+
+        <h2>4. macOS GarageBand &amp; Logic Pro (EWIs Sending MIDI CC#7 Volume)</h2>
+        <p>By default, Apple&rsquo;s <strong>GarageBand</strong> and <strong>Logic Pro</strong> intercept incoming <code>MIDI CC#7</code> (Channel Volume) at the DAW track mixer strip instead of passing it to AU / AUv3 instrument plugins. If your EWI transmits breath as <code>CC#7</code>, two symptoms happen at once in GarageBand: <strong>breath does not reach the plugin</strong>, and rapid <code>CC#7</code> breath messages step GarageBand&rsquo;s track volume slider live, causing <strong>audio crackles across any synth</strong>.</p>
+        <ul>
+          <li><strong>EWIs with Configurable Breath CC (Akai EWI, Roland Aerophone, Yamaha WX, NuRAD, Sylphyo):</strong> Set Breath Output on the instrument to <code>CC#2</code> (Breath Control) or <code>CC#11</code> (Expression), and turn <strong>off</strong> <code>CC#7</code> Volume (including dual <code>CC#2 + CC#7</code> modes).</li>
+          <li><strong>Logic Pro (Any EWI):</strong> Open <code>File &rarr; Project Settings &rarr; MIDI &rarr; General</code> and uncheck <strong>&ldquo;Control Change 7/10 controls Volume/Pan of channel strip objects.&rdquo;</strong> Logic Pro will immediately pass <code>CC#7</code> straight into nefesynth AUv3 without moving the track fader.</li>
+          <li><strong>NEFESynth Standalone &amp; Other DAWs (Reaper, Ableton Live, Cubase, Studio One):</strong> Handle <code>CC#7</code> breath natively out of the box with no extra configuration.</li>
+        </ul>
+
+        <p><strong>GarageBand on Mac with Fixed-<code>CC#7</code> EWIs (Carry-On, Vangoa, Eastar, Elefue, etc.):</strong> Because GarageBand has no setting to disable <code>CC#7</code> track-fader control and some compact EWIs cannot change <code>CC#7</code> on the hardware, use the free macOS utility <a href="http://www.subtlesoft.square7.net/MidiPipe.html" target="_blank" rel="noopener noreferrer">MidiPipe</a> to block raw <code>CC#7</code> from GarageBand and convert it to clean <code>CC#2</code> Breath:</p>
+        <ol>
+          <li>Download and launch <strong>MidiPipe</strong> on your Mac.</li>
+          <li>Drag <strong><code>MIDI In</code></strong> from <em>Tools</em> (left) into <em>Pipes</em> (right), select your EWI under <em>MIDI Input</em>, and check <strong><code>Hijack</code></strong> <em>(essential: this claims the EWI port exclusively so GarageBand stops seeing raw <code>CC#7</code> and stops crackling its track slider)</em>.</li>
+          <li>Drag <strong><code>Message Converter</code></strong> into <em>Pipes</em> below <code>MIDI In</code>, and set it to convert <strong><code>Control Change 7</code> &rarr; <code>Control Change 2</code></strong>.</li>
+          <li>Drag <strong><code>MIDI Out</code></strong> into <em>Pipes</em> at the bottom and select <strong><code>MidiPipe Output 1</code></strong>.</li>
+          <li>Reset GarageBand&rsquo;s track volume slider back to <code>0.0 dB</code> and leave MidiPipe running in the background while playing in GarageBand.</li>
+        </ol>
+
+        <h2>5. Common Issues &amp; Quick Fixes</h2>
+        <ul>
+          <li><strong>I hear a noticeable delay when I blow:</strong> Check that you are not using a Bluetooth speaker or Bluetooth earbuds. Switch to wired headphones or a wired AUX/TRS speaker connection. On Windows, use an ASIO or WASAPI Exclusive driver and lower the audio buffer size (64&ndash;256 samples).</li>
+          <li><strong>My phone or PC does not see the EWI:</strong> Try a different data-capable USB cable, plug directly into the computer rather than an unpowered hub, or use a powered USB hub on mobile devices.</li>
+          <li><strong>Notes trigger, but breath does not control volume/brightness:</strong> Confirm your EWI is transmitting Breath Control (<code>MIDI CC#2</code>) or Expression (<code>CC#11</code>). If you are using GarageBand or Logic Pro with a <code>CC#7</code> EWI, follow <strong>Section 4</strong> above.</li>
+          <li><strong>Audio crackles or pops:</strong> In GarageBand with a <code>CC#7</code> EWI, see <strong>Section 4</strong> (MidiPipe <code>Hijack</code> + <code>CC#7 &rarr; CC#2</code>). Otherwise, close background apps, make sure macOS Control Center <em>Mic Mode</em> is set to <em>Standard</em> (not <em>Voice Isolation</em>), and slightly increase your audio buffer size (for example, from 64 to 128 or 256 samples).</li>
+        </ul>
+
+        <h2>6. Still Need Help?</h2>
+        <p>Email us at <a href="mailto:info@nefeslogic.com">info@nefeslogic.com</a> with your EWI model, device/OS, and how your cables are connected, and we&rsquo;ll be glad to help.</p>
+      </div>
+    </main>
+
+    <footer>
+      <div>
+        &copy; 2026 <strong>Nefes Logic LLC</strong> &bull;
+        <a href="mailto:info@nefeslogic.com">info@nefeslogic.com</a>
+      </div>
+      <div class="footer-links">
+        <a href="/troubleshooting.html">Troubleshooting</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

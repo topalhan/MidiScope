@@ -1,0 +1,9 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Only Admin SDK inside Cloud Functions (polarWebhook & claimLicense) may read/write licenses.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

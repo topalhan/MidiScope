@@ -1,4 +1,20 @@
 {
+  "firestore": {
+    "rules": "firestore.rules"
+  },
+  "functions": [
+    {
+      "source": "functions",
+      "codebase": "default",
+      "ignore": [
+        "node_modules",
+        ".git",
+        "firebase-debug.log",
+        "firebase-debug.*.log",
+        "test"
+      ]
+    }
+  ],
   "hosting": {
     "public": "public",
     "ignore": [
@@ -6,7 +22,53 @@
       "**/.*",
       "**/node_modules/**"
     ],
+    "redirects": [
+      {
+        "source": "/tutorial",
+        "destination": "https://youtu.be/7SNBsQ20yJ4",
+        "type": 302
+      },
+      {
+        "source": "/tutorial.html",
+        "destination": "https://youtu.be/7SNBsQ20yJ4",
+        "type": 302
+      },
+      {
+        "source": "/checkout/linux",
+        "destination": "https://buy.polar.sh/polar_cl_iJkNmVm8WolcqJAchQ3f4yxzXmVQUmHkuYi4Q1biChK",
+        "type": 302
+      },
+      {
+        "source": "/download/linux-deb",
+        "destination": "https://github.com/topalhan/nefesynth-releases/releases/latest/download/nefesynth_1.1.4_amd64.deb",
+        "type": 302
+      },
+      {
+        "source": "/download/linux-tar",
+        "destination": "https://github.com/topalhan/nefesynth-releases/releases/latest/download/NEFESynth-1.1.4-Linux-x86_64.tar.gz",
+        "type": 302
+      },
+      {
+        "source": "/download/linux-sha256",
+        "destination": "https://github.com/topalhan/nefesynth-releases/releases/latest/download/SHA256SUMS.txt",
+        "type": 302
+      }
+    ],
     "rewrites": [
+      {
+        "source": "/api/polarWebhook",
+        "function": {
+          "functionId": "polarWebhook",
+          "region": "us-central1"
+        }
+      },
+      {
+        "source": "/api/claimLicense",
+        "function": {
+          "functionId": "claimLicense",
+          "region": "us-central1"
+        }
+      },
       {
         "source": "**",
         "destination": "/index.html"

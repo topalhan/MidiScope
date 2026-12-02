@@ -17,9 +17,11 @@ x64/
 Debug/
 Release/
 
-# Node / Web
+# Node / Web / Secrets
 node_modules/
 npm-debug.log*
+**/.secrets/
+**/*.secret.json
 
 # OS specific
 .DS_Store
@@ -35,5 +37,5 @@ MidiGlide/
 physical_modeling/
 midi-processor/
 ImageMidi/
-AeroSynth/
+NEFESynth/
 
